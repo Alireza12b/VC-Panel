@@ -1,0 +1,33 @@
+﻿
+@{
+    var returnUrl = string.IsNullOrWhiteSpace(Context.Request.Path) ? "/~" : $"{Context.Request.Path.Value}{Context.Request.QueryString}";
+}
+
+<div id="select-container">
+    <ul>
+
+        <li>
+            <img src="~/img/svg/us-uk.svg">
+        </li>
+
+        <li lang-selection="fa" id="far">
+            <img src="~/img/svg/ir.svg">
+        </li>
+
+        <li lang-selection="en" id="eng">
+            <img src="~/img/svg/us-uk.svg">
+        </li>
+
+    </ul>
+</div>
+
+<script>
+    document.querySelectorAll('#select-container li[lang-selection]').forEach(function(li) {
+        li.addEventListener('click', function() {
+            var selectedLanguage = this.getAttribute('lang-selection');
+            var currentUrl = window.location.href;
+            var returnUrl = currentUrl.replace(/\/[a-z]{2}\//, '/' + selectedLanguage + '/');
+            window.location.href = returnUrl;
+        });
+    });
+</script>

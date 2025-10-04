@@ -1,0 +1,119 @@
+﻿@page "/en/panel/admin/blog-management"
+@model App.Endpoints.RazorPages.Areas.Panel_en.Pages.Admin.BlogPages.ManageBlogsModel
+@{
+    ViewData["ActiveBlogs"] = "active";
+    ViewData["ActiveBlogManagement"] = "active";
+}
+
+<div class="contents">
+
+    <div class="blog-page2">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <div class="breadcrumb-main user-member justify-content-sm-between ">
+                        <div class=" d-flex flex-wrap justify-content-center breadcrumb-main__wrapper">
+                            <div class="d-flex align-items-center user-member__title justify-content-center me-sm-25">
+                                <h4 class="text-capitalize fw-500 breadcrumb-title">Blog Management</h4>
+                            </div>
+
+                            <form asp-page="./Users" method="get" class="d-flex align-items-center user-member__form my-sm-0 my-2">
+                                <img src="~/img/svg/search.svg" alt="search" class="svg">
+                                <input class="form-control me-sm-2 border-0 box-shadow-none" type="search" placeholder="Search by Id, Title, Author" aria-label="Search" name="SearchTerm" value="@Model.SearchTerm">
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+
+                @foreach (var blog in Model.BlogVM)
+                {
+                    <div class="col-xxl-3 col-lg-4 col-md-6 mb-25">
+
+                        <div class="blog-card blog-card--2">
+                            <div class="blog-card__thumbnail">
+                                <a href="#">
+                                    <img src="@blog.Image" alt="" style="object-fit: fill;">
+                                </a>
+                            </div>
+                            <div class="blog-card__details pt-1 pb-25 px-25">
+                                <div class="blog-card__content">
+                                    <div class="blog-card__header-top d-flex justify-content-between">
+                                        <div class="category">@blog.AuthorName</div>
+                                        @if (blog.UpdateDate == null)
+                                        {
+                                            <div class="date">@blog.PublishDate.ToString("yyyy MMMM dd - HH:mm")</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="date">@blog.UpdateDate.Value.ToString("yyyy MMMM dd - HH:mm")</div>
+                                        }
+                                    </div>
+                                    <h4 class="blog-card__title">
+                                        <a href="#" class="entry-title" rel="bookmark">@blog.TitleEn</a>
+                                    </h4>
+                                    <p>@blog.DescriptionEn</p>
+                                </div>
+                                <div class="blog-card__meta">
+                                    <a href="/en/panel/admin/edit-blog/@blog.Id" class="btn btn-info">Edit</a>
+                                    @if (blog.IsRemoved)
+                                    {
+                                        <form asp-page-handler="UnDelete" asp-route-id="@blog.Id">
+                                            <button class="btn btn-warning" type="submit">Repost</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-page-handler="Delete" asp-route-id="@blog.Id">
+                                            <button class="btn btn-danger" type="submit">Delete</button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+                <div class="col-12">
+                    <div class="d-flex justify-content-end mt-1 mb-50">
+
+                        @if (Model.CurrentPage > 1)
+                        {
+                            <li class="dm-pagination__item" style="background-color: #575757;">
+                                <a href="#" style="background-color: #575757;" class="dm-pagination__link pagination-control"><span class="la la-angle-left"></span></a>
+                            </li>
+                        }
+
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="dm-pagination__item @(i == Model.CurrentPage ? "active" : "")" style="background-color: #575757;">
+                                <a style="background-color: #575757;" class="dm-pagination__link" asp-page="./blog-management" asp-route-page="@i" asp-route-pageSize="@Model.ItemsPerPage">@i</a>
+                            </li>
+                        }
+
+                        @if (Model.CurrentPage < Model.TotalPages)
+                        {
+                            <li class="dm-pagination__item" style="background-color: #575757;">
+                                <a style="background-color: #575757;" href="#" class="dm-pagination__link pagination-control"><span class="la la-angle-right"></span></a>
+                            </li>
+                        }
+
+                        <li class="dm-pagination__item" style="background-color: #575757;">
+                            <div class="paging-option" style="background-color: #575757;">
+                                <select style="background-color: #575757;" name="page-number" class="page-selection" asp-for="ItemsPerPage" asp-items="@(new List<SelectListItem> { new SelectListItem("20", "20"), new SelectListItem("40", "40"), new SelectListItem("60", "60") })">
+                                </select>
+                            </div>
+                        </li>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ends: .row -->
+    </div>
+</div>

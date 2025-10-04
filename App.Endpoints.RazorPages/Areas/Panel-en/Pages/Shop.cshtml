@@ -1,0 +1,101 @@
+﻿@page "/en/panel/shop"
+@model App.Endpoints.RazorPages.UI.Areas.Panel_en.Pages.ShopModel
+@{
+    ViewData["ActiveShop"] = "active";
+}
+
+<div class="contents">
+
+
+    <div class="blog-page">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Shop</h4>
+                    </div>
+                </div>
+            </div>
+            @if (TempData["Message"] != null)
+            {
+                <div class="row">
+                    <div class="card bg-primary">
+                        <div class="card-body">
+                            <p class="color-dark fw-500 fs-20 mb-0">@TempData["Message"]</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="row product-page-list justify-content-start">
+                @foreach (var cheat in Model.Cheats)
+                {
+                    <div class="cus-xl-3 col-lg-6 col-md-11 col-12 mb-30 px-10">
+                        <div class="card product product--grid">
+                            <div class="h-100">
+                                <div class="product-item">
+                                    <div class="product-item__image">
+                                        <a href="#"><img class="card-img-top img-fluid" src="~/img/thumbnails/@cheat.ImagePath" alt="@cheat.Title"></a>
+                                        <span class="ap-cover__changeImgBtn">
+                                            @switch (cheat.IsActive)
+                                            {
+                                                case true:
+                                                    <span class="dm-tag tag-success">Active</span>
+                                                    break;
+                                                case false:
+                                                    <span class="dm-tag tag-danger">Inactive</span>
+                                                    break;
+                                            }
+                                            
+                                        </span>
+                                    </div>
+                                    <div class="card-body px-20 pb-25 pt-25">
+                                        <div class="product-item__body text-capitalize">
+                                            <a href="#">
+                                                <h6 class="card-title">@cheat.Title</h6>
+                                            </a>
+                                        </div>
+                                        <div class="product-item__footer">
+                                            <div class="d-flex align-items-center flex-wrap">
+                                                <span class="product-discount color-white">@cheat.EnDescription</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 w-100">
+                                            @{
+                                                string modal = !cheat.IsActive ? $"data-bs-toggle=modal data-bs-target=#modal-info" : "";
+                                                string link = cheat.IsActive ? $"/en/panel/shop/{cheat.Id}" : "#";
+                                            }
+                                            <a href=@link class="btn btn-primary btn-default btn-squared border-0 px-25 w-100" @modal>
+                                                Buy
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-info modal fade" id="modal-info" tabindex="-1" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-info" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="modal-info-body d-flex">
+                        <div class="modal-info-icon primary">
+                            <img src="~/img/svg/alert-circle.svg" alt="alert-circle" class="svg">
+                        </div>
+                        <div class="modal-info-text">
+                            <p>Currently this cheat is unavailable and you can't buy it!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

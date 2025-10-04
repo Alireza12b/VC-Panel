@@ -1,0 +1,41 @@
+﻿@model App.Endpoints.RazorPages.UI.ViewModels.UserVM
+@{
+}
+
+<div class="nav-author">
+    <div class="dropdown-custom">
+        <a href="javascript:;" class="nav-item-toggle">
+            <img src="~/img/ProfilePics/@Model.ImageFileName" alt="" class="rounded-circle">
+            @if (Model.ShowName != null)
+            {
+                <span class="nav-item__title">@Model.ShowName<i class="las la-angle-down nav-item__arrow"></i></span>
+            }
+            else
+            {
+                <span class="nav-item__title">@Model.UserName<i class="las la-angle-down nav-item__arrow"></i></span>
+            }
+
+        </a>
+        <div class="dropdown-parent-wrapper">
+            <div class="dropdown-wrapper">
+                <div class="nav-author__options">
+                    <ul>
+                        <li>
+                            <a href="">
+                                <i class="uil uil-moneybag"></i> Wallet
+                            </a>
+                        </li>
+                        <li>
+                            <a href="~/en/panel/edit-profile">
+                                <i class="uil uil-user"></i> Profile
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="~/en/logout" class="nav-author__signout">
+                        <i class="uil uil-sign-out-alt"></i> Exit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

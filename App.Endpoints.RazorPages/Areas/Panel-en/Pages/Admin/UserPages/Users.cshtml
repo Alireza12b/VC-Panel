@@ -1,0 +1,193 @@
+﻿@page "/en/panel/admin/users"
+@using System.Globalization;
+@model App.Endpoints.RazorPages.UI.Areas.Panel_en.Pages.UsersModel
+@{
+    ViewData["ActiveUsers"] = "active";
+    ViewData["ActiveUserManage"] = "active";
+}
+
+<div class="contents">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="breadcrumb-main user-member justify-content-sm-between ">
+                    <div class=" d-flex flex-wrap justify-content-center breadcrumb-main__wrapper">
+                        <div class="d-flex align-items-center user-member__title justify-content-center me-sm-25">
+                            <h4 class="text-capitalize fw-500 breadcrumb-title">Users List</h4>
+                        </div>
+
+                        <form asp-page="./Users" method="get" class="d-flex align-items-center user-member__form my-sm-0 my-2">
+                            <img src="~/img/svg/search.svg" alt="search" class="svg">
+                            <input class="form-control me-sm-2 border-0 box-shadow-none" type="search" placeholder="Search by Name, Email, Id" aria-label="Search" name="SearchTerm" value="@Model.SearchTerm">
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="userDatatable global-shadow border-light-0 p-30 bg-white radius-xl w-100 mb-30">
+                    <div class="table-responsive">
+                        <table class="table mb-0 table-borderless">
+                            <thead>
+                                <tr class="userDatatable-header">
+                                    <th>
+                                        <span class="userDatatable-title">User</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">Email</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">Phone</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">Role</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">Register Date</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">State</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title float-end">Operations</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var user in Model.UserVM)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex">
+                                                <div class="userDatatable-inline-title">
+                                                    <a href="#" class="text-dark fw-500">
+                                                        <h6>@user.UserName</h6>
+                                                    </a>
+                                                    @if (user.ShowName != null)
+                                                    {
+                                                        <p class="d-block mb-0">@user.ShowName</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="userDatatable-content">
+                                                @user.Email
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="userDatatable-content">@user.Phone</div>
+                                        </td>
+                                        <td>
+                                            @if (user.Roles.Contains("Admin"))
+                                            {
+                                                <div class="userDatatable-content">Admin</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="userDatatable-content">Customer</div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="userDatatable-content">
+                                                @{
+                                                    string formattedDate = user.RegisterDate.ToString("yyyy MMMM dd - HH:mm");
+                                                }
+                                                @formattedDate
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="userDatatable-content d-inline-block">
+                                                @if (user.IsActive)
+                                                {
+                                                    <span class="bg-opacity-success  color-success rounded-pill userDatatable-content-status active">Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="bg-opacity-warning  color-warning rounded-pill userDatatable-content-status active">Deactive</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <ul class="orderDatatable_actions mb-0 d-flex flex-wrap">
+                                                <li style="margin-left: 10px;">
+                                                    <a href="/en/panel/admin/edit-user/@user.Id">
+                                                        <i class="uil uil-edit"></i>
+                                                    </a>
+                                                </li>
+                                                <li style="margin-left: 10px; margin-top:4px;">
+                                                    @if (!user.IsActive)
+                                                    {
+                                                        <form asp-page-handler="Active" asp-route-id="@user.Id">
+                                                            <button class="view" type="submit" style="background: transparent !important; border: none !important;"><i style="color: #ffffff99 !important;" class="uil uil-check"></i></button>
+                                                        </form>
+                                                    }
+                                                    else
+                                                    {
+                                                        <form asp-page-handler="DeActive" asp-route-id="@user.Id">
+                                                            <button class="view" type="submit" style="background: transparent !important; border: none !important;"><i style="color: #ffffff99 !important;" class="uil uil-times"></i></button>
+                                                        </form>
+                                                    }
+                                                </li>
+                                                <li style="margin-top:4px;">
+                                                    <form id="deletForm" asp-page-handler="Delete" asp-route-id="@user.Id">
+                                                        <button class="view" type="submit" style="background: transparent !important; border: none !important;"><i style="color: #ffffff99 !important;" class="uil uil-trash-alt"></i></button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-end pt-30">
+
+                        <nav class="dm-page">
+                            <ul class="dm-pagination d-flex">
+                                @if (Model.CurrentPage > 1)
+                                {
+                                    <li class="dm-pagination__item">
+                                        <a href="#" class="dm-pagination__link pagination-control"><span class="la la-angle-left"></span></a>
+                                    </li>
+                                }
+
+                                @for (int i = 1; i <= Model.TotalPages; i++)
+                                {
+                                    <li class="dm-pagination__item @(i == Model.CurrentPage ? "active" : "")">
+                                        <a class="dm-pagination__link" asp-page="./Users" asp-route-page="@i" asp-route-pageSize="@Model.ItemsPerPage">@i</a>
+                                    </li>
+                                }
+
+                                @if (Model.CurrentPage < Model.TotalPages)
+                                {
+
+                                    <li class="dm-pagination__item">
+                                        <a href="#" class="dm-pagination__link pagination-control"><span class="la la-angle-right"></span></a>
+                                    </li>
+                                }
+
+                                <li class="dm-pagination__item">
+                                    <div class="paging-option">
+                                        <select name="page-number" class="page-selection" asp-for="ItemsPerPage" asp-items="@(new List<SelectListItem> { new SelectListItem("20", "20"), new SelectListItem("40", "40"), new SelectListItem("60", "60") })">
+                                        </select>
+                                    </div>
+                                </li>
+                            </ul>
+                        </nav>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

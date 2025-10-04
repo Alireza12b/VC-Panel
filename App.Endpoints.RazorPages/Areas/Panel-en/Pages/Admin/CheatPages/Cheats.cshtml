@@ -1,0 +1,91 @@
+﻿@page "/en/panel/admin/cheats"
+@model App.Endpoints.RazorPages.Areas.Panel_en.Pages.Cheat.CheatsModel
+@{
+    ViewData["ActiveCheats"] = "active";
+    ViewData["ActiveCheatManage"] = "active";
+}
+
+<div class="contents">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main user-member justify-content-sm-between ">
+                    <div class=" d-flex flex-wrap justify-content-center breadcrumb-main__wrapper">
+                        <div class="d-flex align-items-center user-member__title justify-content-center me-sm-25">
+                            <h4 class="text-capitalize fw-500 breadcrumb-title">Cheats</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="userDatatable global-shadow border-light-0 p-30 bg-white radius-xl w-100 mb-30">
+                    <div class="table-responsive">
+                        <table class="table mb-0 table-borderless">
+                            <thead>
+                                <tr class="userDatatable-header">
+                                    <th>
+                                        <span class="userDatatable-title">Title</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title">Status</span>
+                                    </th>
+                                    <th>
+                                        <span class="userDatatable-title float-end">Actions</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var cheat in Model.Cheats)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="userDatatable-content">
+                                                @cheat.Title
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="orderDatatable-status d-inline-block">
+                                                @if (cheat.IsActive)
+                                                {
+                                                    <span class="order-bg-opacity-success text-success rounded-pill active">Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="order-bg-opacity-warning text-warning rounded-pill active">Inactive</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <ul class="orderDatatable_actions mb-0 d-flex flex-wrap">
+                                                <li>
+                                                    <a href="/en/panel/admin/cheats?handler=ChangeStatus&id=@cheat.Id">
+                                                        <i class="uil uil-pause"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="/en/panel/admin/cheats/edit/@cheat.Id">
+                                                        <i class="uil uil-edit"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="/en/panel/admin/cheats?handler=Delete&id=@cheat.Id">
+                                                        <i class="uil uil-trash"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

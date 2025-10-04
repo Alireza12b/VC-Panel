@@ -1,0 +1,83 @@
+﻿@using App.Endpoints.RazorPages.UI.ViewModels;
+
+
+
+<!doctype html>
+<html lang="fa-IR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HexaDash</title>
+
+    <!-- inject:css-->
+
+    <link rel="stylesheet" href="~/assets/vendor_assets/css/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="~/assets/theme_assets/style-rtl.css">
+
+
+    <link rel="stylesheet" href="~/assets/vendor_assets/css/fontawesome.css">
+
+    <!-- endinject -->
+</head>
+<body class="layout-dark">
+    <main class="main-content">
+        <div class="admin">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+
+                    @RenderBody()
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="overlayer">
+        <div class="loader-overlay">
+            <div class="dm-spin-dots spin-lg">
+                <span class="spin-dot badge-dot dot-primary"></span>
+                <span class="spin-dot badge-dot dot-primary"></span>
+                <span class="spin-dot badge-dot dot-primary"></span>
+                <span class="spin-dot badge-dot dot-primary"></span>
+            </div>
+        </div>
+    </div>
+    <div class="enable-dark-mode dark-trigger">
+        <partial name="_LanguagePartial"/>
+    </div>
+
+    <!-- inject:js-->
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Ld7xiwpAAAAALM9tRXauXWGXJ3gl9-l1ZrGFqzE"></script>
+
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="~/assets/theme_assets/js/messages_fa.js"></script>
+
+    <script src="~/assets/vendor_assets/js/jquery/jquery-ui.js"></script>
+
+    <script src="~/assets/vendor_assets/js/bootstrap/popper.js"></script>
+
+    <script src="~/assets/vendor_assets/js/bootstrap/bootstrap.min.js"></script>
+
+    <script src="~/assets/vendor_assets/js/loader.js"></script>
+
+    <script src="~/js/langSelector.js"></script>
+
+    <script src="~/assets/theme_assets/js/main.js"></script>
+
+    <script type="module" src="~/assets/theme_assets/js/auth-scripts.js"></script>
+
+    @RenderSection("regScripts", required: false)
+    @RenderSection("logScripts", required: false)
+    <!-- endinject-->
+</body>
+
+</html>

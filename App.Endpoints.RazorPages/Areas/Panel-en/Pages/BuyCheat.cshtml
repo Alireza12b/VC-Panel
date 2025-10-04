@@ -1,0 +1,177 @@
+﻿@page "/en/panel/shop/{id:int}"
+@model App.Endpoints.RazorPages.Areas.Panel_en.Pages.BuyCheatModel
+@using App.Endpoints.RazorPages.UI.ViewModels;
+@{
+}
+
+
+<div class="contents">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="shop-breadcrumb">
+
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">@Model.BuyCheatVM.Title</h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="products_page product_page--grid mb-30">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-sm-12 mb-30">
+                    <div class="widget mb-lg-30">
+                        <div class="widget-header-title px-20 py-15">
+                            <h6 class="d-flex align-content-center fw-500">
+                                <img src="~/img/svg/sliders.svg" alt="sliders" class="svg"> Filters
+                            </h6>
+                        </div>
+                        <form method="post" asp-page-handler="Buy">
+                            <input type="hidden" asp-for="BuyCheatVM.Id" />
+                            <input type="hidden" asp-for="BuyCheatVM.Title" />
+                            <div class="category_sidebar">
+
+                                <aside class="product-sidebar-widget mb-30">
+                                    <!-- Title -->
+                                    <div class="widget_title">
+                                        <h5>Payment Methods</h5>
+                                    </div>
+                                    <!-- Title -->
+                                    <!-- Body -->
+                                    <div class="card border-0 shadow-none multi-collapse mt-10 collapse show" id="multiCollapseExample3">
+                                        <div class="product-brands limit-list-item">
+                                            <ul>
+                                                <li>
+                                                    <div class="radio-horizontal-list d-flex">
+                                                        <div class="radio-theme-default custom-radio ">
+                                                            <input checked class="radio" type="radio" asp-for="BuyCheatVM.SelectedPaymentMethod" value="dollar" id="radio-hl1">
+                                                            <label for="radio-hl1">
+                                                                <span class="radio-text">
+                                                                    <img src="~/img/bitcoin-min.png" alt="btc" /> Bitcoin, <img src="~/img/usdt-min.png" alt="btc" /> USDT, and etc
+                                                                </span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="radio-horizontal-list d-flex">
+                                                        <div class="radio-theme-default custom-radio ">
+                                                            <input class="radio" type="radio" asp-for="BuyCheatVM.SelectedPaymentMethod" value="rial" id="radio-hl2">
+                                                            <label for="radio-hl2">
+                                                                <span class="radio-text"><img src="~/img/zarinpal.png" alt="Zarinpal" /> Iran Payment Cards (ريال)</span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Body -->
+                                </aside>
+                                <!-- End: Aside -->
+                                <!-- Start: Aside -->
+                                <aside class="product-sidebar-widget mb-30">
+                                    <!-- Title -->
+                                    <div class="widget_title">
+                                        <h5>Capabilities</h5>
+                                    </div>
+                                    <!-- Title -->
+                                    <!-- Body -->
+                                    <div class="row h-100 d-flex justify-content-start mt-3">
+                                        @for (int i = 0; i < Model.BuyCheatVM.CheatOptions.Count(); i++)
+                                        {
+                                            <div class="col-3 m-1 col-3 b-deep p-1 radius-xs">
+                                                <div class="checkbox-theme-default custom-checkbox">
+                                                    <input type="hidden" asp-for="BuyCheatVM.CheatOptions[i].Id" />
+                                                    <input type="hidden" asp-for="BuyCheatVM.CheatOptions[i].Title" />
+                                                    <input type="hidden" asp-for="BuyCheatVM.CheatOptions[i].USDPrice" />
+                                                    <input type="hidden" asp-for="BuyCheatVM.CheatOptions[i].IRRPrice" />
+                                                    <input class="checkbox" asp-for="BuyCheatVM.CheatOptions[i].IsSelected" type="checkbox" id="check-@i">
+                                                    <label for="check-@i">
+                                                        <span class="checkbox-text">
+                                                            @Model.BuyCheatVM.CheatOptions[i].Title
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <!-- Body -->
+                                </aside>
+                                <!-- End: Aside -->
+
+                                <aside class="product-sidebar-widget mb-30">
+                                    <!-- Title -->
+                                    <div class="widget_title">
+                                        <h5>Duration</h5>
+                                        <br />
+                                        <span class="price-value"></span> Days
+                                    </div>
+                                    <!-- Title -->
+                                    <!-- Body -->
+                                    <div class="slider-wrapper">
+
+                                        <div class="dm-slider">
+
+                                            <div class="slider-basic">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <input id="selected-days" asp-for="BuyCheatVM.SelectedDays" type="number" hidden value="30" />
+                                    <!-- Body -->
+                                </aside>
+
+                                <aside class="product-sidebar-widget mb-30">
+                                    <!-- Title -->
+                                    <div class="widget_title">
+                                        <h5>Wallet</h5>
+                                    </div>
+                                    <!-- Title -->
+                                    <!-- Body -->
+                                    <div class="card border-0 shadow-none multi-collapse mt-10 collapse show" id="multiCollapseExample3">
+                                        <div class="product-brands limit-list-item">
+                                            <ul>
+                                                <li>
+                                                    <div class="checkbox-theme-default custom-checkbox ">
+                                                        <input class="checkbox" asp-for="BuyCheatVM.IsWalletSelected" type="checkbox" id="check-6">
+                                                        <label for="check-6">
+                                                            <span class="checkbox-text">
+                                                                Use Wallet
+                                                                <span class="item-numbers">54</span>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Body -->
+                                </aside>
+                                <!-- End: Aside -->
+                                <button id="redirectButton" type="submit" class="btn btn-primary btn-default btn-squared" style="width:100%">
+                                    Buy License
+                                </button>
+
+                            </div>
+                        </form>
+                    </div><!-- End: .widget -->
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                    <div class="row">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End: .products -->
+
+</div>
+
+@section ShopScripts {
+    <script>
+
+    </script>
+
+}

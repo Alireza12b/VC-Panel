@@ -1,0 +1,321 @@
+﻿@page "/en/panel/admin/add-blog"
+@using App.Endpoints.RazorPages.UI.ViewModels;
+@model App.Endpoints.RazorPages.Areas.Panel_en.Pages.AddBlogModel
+@{
+    ViewData["ActiveBlogs"] = "active";
+    ViewData["ActiveAddBlog"] = "active";
+}
+
+
+<div class="contents">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="shop-breadcrumb">
+
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Add Blog</h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <span class="text-danger" style="color: #179113 !important;">@TempData["succResult"]</span>
+                <span class="text-danger" style="color: #ff0000d1 !important;">@TempData["failResult"]</span>
+                <!-- Start: product page -->
+                <div class="product-add global-shadow px-sm-30 py-sm-50 px-0 py-20 bg-white radius-xl w-100 mb-40">
+                    <div class="row justify-content-center">
+                        <div class="col-xxl-12 col-lg-12">
+                            <form asp-page-handler="AddBlog" method="post" role="form" enctype="multipart/form-data">
+                                <div class="mx-sm-30 mx-20 ">
+
+                                    <!-- Start: card -->
+                                    <div class="card add-product p-sm-30 p-20">
+                                        <div class="card-body p-0">
+                                            <div class="card-header">
+                                                <h6 class="fw-500">Blog Image *</h6>
+                                                <span asp-validation-for="AddBlogVm.Image" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                            </div>
+                                            <div class="add-product__body-img px-sm-40 px-20">
+                                                <label for="upload" class="file-upload__label" style="width: 50%; margin: auto">
+                                                    <span class="upload-product-img px-10 d-block">
+                                                        <span class="file-upload">
+                                                            <img class="svg" src="/img/svg/upload.svg" alt="">
+                                                            <input asp-for="AddBlogVm.Image" id="upload" class="file-upload__input" type="file" accept="image/*">
+                                                        </span>
+                                                        <span class="pera">Drag and drop an image</span>
+                                                        <span>
+                                                            or Browse to choose a file
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <img id="imagePreview" src="" alt="Image Preview" style="max-width: 100%; max-height: 100%; margin-left: auto; margin-right: auto; display: none; margin-top: 20px;" />
+                                                <div id="imagePreviewContainer" class="upload-product-media d-flex justify-content-between align-items-center mt-25" style="display: none;">
+                                                    <div class="upload-media-area d-flex">
+                                                        <div class="upload-media-area__title d-flex flex-wrap align-items-center ms-10">
+                                                            <div>
+                                                                <p id="imageName">no image</p>
+                                                                <span id="imageSize">no image</span>
+                                                            </div>
+                                                            <div class="upload-media-area__btn">
+                                                                <button type="button" id="removeImageButton" style="margin-top: 46%;" class="transparent rounded-circle wh-30 border-0 color-danger">
+                                                                    <img class="svg" src="/img/svg/trash-2.svg" alt="Remove">
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="progress" style="width: 100%; margin-top: 15px;">
+                                                        <div id="uploadProgress" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- End: card -->
+                                    <!-- Start: card -->
+                                    <div class="card add-product p-sm-30 p-20 mb-30">
+                                        <div class="card-body p-0">
+                                            <div class="card-header">
+                                                <h6 class="fw-500">Blog</h6>
+                                            </div>
+                                            <!-- Start: card body -->
+                                            <div class="add-product__body px-sm-40 px-20">
+                                                <!-- Start: form -->
+                                                <div class="form-group">
+                                                    <label for="name1">Title EN *</label>
+                                                    <span asp-validation-for="AddBlogVm.TitleEn" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <input type="text" asp-for="AddBlogVm.TitleEn" class="form-control" id="name1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="name2">Title Fa *</label>
+                                                    <span asp-validation-for="AddBlogVm.TitleFa" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <input type="text" asp-for="AddBlogVm.TitleFa" class="form-control" id="name2">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="name3">Title in Browser EN *</label>
+                                                    <span asp-validation-for="AddBlogVm.TitleInBrowserEn" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <input type="text" asp-for="AddBlogVm.TitleInBrowserEn" class="form-control" id="name3">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="name4">Title in Browser Fa *</label>
+                                                    <span asp-validation-for="AddBlogVm.TitleInBrowserFa" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <input type="text" asp-for="AddBlogVm.TitleInBrowserFa" class="form-control" id="name4">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <div class="countryOption">
+                                                        <label for="select-size-1">
+                                                            Category
+                                                        </label>
+                                                        <div class="dm-select ">
+                                                            <select asp-for="AddBlogVm.Category" id="select-size-1" class="form-control  form-control-lg">
+                                                                <option value="0">Cheats</option>
+                                                                <option value="1">Gaming News</option>
+                                                                <option value="2">Others</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="exampleFormControlTextarea1">Description En</label>
+                                                    <textarea class="form-control" asp-for="AddBlogVm.DescriptionEn" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="exampleFormControlTextarea2">Description Fa</label>
+                                                    <textarea class="form-control" asp-for="AddBlogVm.DescriptionFa" id="exampleFormControlTextarea2" rows="3"></textarea>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="name9">Meta Keywords (seperate by ",")</label>
+                                                    <textarea class="form-control" asp-for="AddBlogVm.KeyWords" id="name9" rows="3"></textarea>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="select-tag-en">Tags En (type and Enter)</label>
+                                                    <div class="dm-tag-mode">
+                                                        <div class="dm-select">
+                                                            <select asp-for="AddBlogVm.TagsEn" id="select-tag-en" class="form-control form-control-lg" multiple="multiple">
+                                                                @if (Model.TagEnDTOs != null)
+                                                                {
+                                                                    @foreach (var item in Model.TagEnDTOs)
+                                                                    {
+                                                                        <option value="@item.Name">@item.Name</option>
+                                                                    }
+                                                                }
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="select-tag-fa">Tags Fa (type and Enter)</label>
+                                                    <div class="dm-tag-mode">
+                                                        <div class="dm-select">
+                                                            <select asp-for="AddBlogVm.TagsFa" id="select-tag-fa" class="form-control form-control-lg" multiple="multiple">
+                                                                @if (Model.TagFaDTOs != null)
+                                                                {
+                                                                    @foreach (var item in Model.TagFaDTOs)
+                                                                    {
+                                                                        <option value="@item.Name">@item.Name</option>
+                                                                    }
+                                                                }
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="form-group">
+                                                    <label for="tiny">Context En</label>
+                                                    <span asp-validation-for="AddBlogVm.ContextEn" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <textarea class="form-control" asp-for="AddBlogVm.ContextEn" id="tiny" rows="3"></textarea>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="tiny">Context Fa</label>
+                                                    <span asp-validation-for="AddBlogVm.ContextFa" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                                                    <textarea class="form-control" asp-for="AddBlogVm.ContextFa" id="tiny" rows="3"></textarea>
+                                                </div>
+
+
+                                            </div>
+                                            <!-- End: card body -->
+                                        </div>
+                                    </div>
+                                    <!-- End: card -->
+                                    <!-- Start: button group -->
+                                    <div class="button-group add-product-btn d-flex justify-content-sm-end justify-content-center mt-40">
+
+                                        <button type="submit" class="btn btn-primary btn-default btn-squared">
+                                            Add Blog
+                                        </button>
+
+                                    </div>
+                                    <!-- End: button group -->
+                                </div>
+                            </form>
+                        </div>
+                        <!-- ends: col-lg-8 -->
+                    </div>
+                </div>
+                <!-- End: Product page -->
+            </div>
+            <!-- ends: col-lg-12 -->
+        </div>
+    </div>
+
+</div>
+
+
+@section AddBlog
+{
+    <script>
+
+        $(document).ready(function () {
+            $('#select-tag-en').select2({
+                tags: true,
+                width: '100%',
+                closeOnSelect: false
+            });
+
+            $('#select-tag-fa').select2({
+                tags: true,
+                width: '100%',
+                closeOnSelect: false
+            });
+
+            function handleTagInput(selectId) {
+                const selectElement = $(selectId);
+
+                selectElement.on('select2:select', function (e) {
+                    const input = $(this).parent().find('.select2-search__field');
+                    input.val('');
+                });
+
+                selectElement.on('keydown', function (event) {
+                    const input = $(this).parent().find('.select2-search__field');
+
+                    if ((event.key === 'Backspace' || event.keyCode === 8) && input.val() === '') {
+                        const $lastTag = $(this).parent().find('.select2-selection__choice').last();
+                        $lastTag.remove();
+                        event.preventDefault();
+                    }
+                });
+            }
+
+            handleTagInput('#select-tag-en');
+            handleTagInput('#select-tag-fa');
+        });
+
+
+        const uploadInput = document.getElementById('upload');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const imageName = document.getElementById('imageName');
+        const imageSize = document.getElementById('imageSize');
+        const removeImageButton = document.getElementById('removeImageButton');
+        const uploadProgress = document.getElementById('uploadProgress');
+
+        uploadInput.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    imagePreviewContainer.style.display = 'flex';
+                    imageName.textContent = file.name;
+                    imageSize.textContent = (file.size / 1024).toFixed(2) + ' KB';
+                };
+                reader.readAsDataURL(file);
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 10;
+                    uploadProgress.style.width = progress + '%';
+                    uploadProgress.setAttribute('aria-valuenow', progress);
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                    }
+                }, 100);
+            }
+        });
+
+        removeImageButton.addEventListener('click', function () {
+            uploadInput.value = '';
+            imagePreview.style.display = 'none';
+            imagePreviewContainer.style.display = 'none';
+            imagePreview.src = '';
+            imageName.textContent = 'no image';
+            imageSize.textContent = 'no image';
+            uploadProgress.style.width = '0%';
+            uploadProgress.setAttribute('aria-valuenow', '0');
+        });
+    </script>
+}
+
+@section AddBlogEditor
+{
+    <script src="https://cdn.tiny.cloud/1/on59swx5oy35lcyescfgdecmwxl06xpwtsqo89uyl4s2fosb/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: 'textarea#tiny',
+            plugins: [
+                'a11ychecker', 'advlist', 'advcode', 'advtable', 'autolink', 'checklist', 'export',
+                'lists', 'link', 'image', 'charmap', 'preview', 'anchor', 'searchreplace', 'visualblocks',
+                'powerpaste', 'fullscreen', 'formatpainter', 'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            ],
+            toolbar: 'undo redo | a11ycheck casechange blocks | bold italic backcolor | alignleft aligncenter alignright alignjustify |' +
+                'bullist numlist checklist outdent indent | removeformat | code table help',
+            skin: 'oxide-dark',
+            content_css: 'dark'
+        })
+    </script>
+}

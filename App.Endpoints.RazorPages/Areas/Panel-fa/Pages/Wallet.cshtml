@@ -1,0 +1,121 @@
+﻿@page "/fa/panel/wallet"
+@model App.Endpoints.RazorPages.Areas.Panel_fa.Pages.WalletModel
+@{
+    ViewData["ActiveWallet"] = "active";
+}
+
+
+<div class="contents">
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-12">
+                <div class="shop-breadcrumb">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">کیف پول</h4>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-xxl-3 col-sm-6  col-ssm-12 mb-30">
+                <div class="ap-po-details ap-po-details--ticket radius-xl d-flex justify-content-between">
+                    <div class="overview-content w-100">
+                        <div class=" ap-po-details-content d-flex flex-wrap justify-content-between">
+                            <div class="ap-po-details__titlebar">
+                                <h1>0 ريال</h1>
+                                <p>کیف پول ریالی</p>
+                            </div>
+                            <div class="ap-po-details__icon-area">
+                                <div class="svg-icon order-bg-opacity-primary">
+                                    <img class="svg" src="/img/svg/iran-rial-svgrepo-com.svg" alt="img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-3 col-sm-6  col-ssm-12 mb-30">
+                <div class="ap-po-details ap-po-details--ticket radius-xl d-flex justify-content-between">
+                    <div class="overview-content w-100">
+                        <div class=" ap-po-details-content d-flex flex-wrap justify-content-between">
+                            <div class="ap-po-details__titlebar">
+                                <h1>0 $</h1>
+                                <p>کیف پول دلاری</p>
+                            </div>
+                            <div class="ap-po-details__icon-area">
+                                <div class="svg-icon order-bg-opacity-primary">
+                                    <img class="svg" src="/img/svg/dollar-sign.svg" alt="img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="container-fluid" id="my-custom-container-fluid">
+            <div class="cartPage global-shadow pe-sm-30 ps-sm-30  p-15 py-sm-30 radius-xl w-100 mb-30">
+                <div class="row justify-content-center">
+
+                    <div class="cus-xl-3 col-md-8  ">
+                        <div class="card order-summery p-sm-25 p-15 order-summery--width mt-lg-0 mt-20">
+                            <div class="card-header border-bottom-0 p-0 pb-25">
+                                <h5 class="fw-500">شارژ کیف پول</h5>
+                            </div>
+
+                            <form method="post" asp-page-handler="Buy">
+                                <div class="card-body px-sm-25 px-20">
+                                    <label for="exampleInputEmail1" id="wallet-label">نوع کیف پول و پرداخت</label>
+
+                                    <div class="radio-horizontal-list d-flex">
+
+
+                                        <div class="radio-theme-default custom-radio ">
+                                            <input checked class="radio" type="radio" value="rial" name="adad" id="radio-hl2">
+                                            <label for="radio-hl2">
+                                                <span class="radio-text"><img src="~/img/zarinpal.png" alt="Zarinpal" /> کارت های عضو شبکه شتاب (ريال) </span>
+                                            </label>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="radio-horizontal-list d-flex">
+
+
+                                        <div class="radio-theme-default custom-radio ">
+                                            <input class="radio" type="radio" value="dollar" name="adad" id="radio-hl1">
+                                            <label for="radio-hl1">
+                                                <span class="radio-text">
+                                                    <img src="~/img/bitcoin-min.png" alt="btc" /> ارز های دیجیتال (دلار)
+                                                </span>
+                                            </label>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="promo-code">
+                                        <label for="exampleInputEmail1">مبلغ مورد نظر</label>
+                                        <div class="d-flex align-items-center">
+                                            <input id="exampleInputEmail1" type="number" min="0" max="99999999" maxlength="8" class="form-control" autofocus />
+                                            <span id="currency-symbol" class="ms-2">$</span>
+                                        </div>
+                                    </div>
+                                    <a href="checkout.html" class="checkout btn-secondary content-center w-100 btn-lg mt-20">
+                                        اقدام به پرداخت<i class="las la-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </form>
+                        </div><!-- End: .order-summery-->
+                    </div>
+
+                </div>
+            </div><!-- End: .global-shadow -->
+        </div>
+
+    </div>
+</div>

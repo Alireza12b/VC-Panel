@@ -1,0 +1,111 @@
+﻿@page "/en/panel/wallet"
+@model App.Endpoints.RazorPages.Areas.Panel_en.Pages.WalletModel
+@{
+    ViewData["ActiveWallet"] = "active";
+}
+
+
+<div class="contents">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="shop-breadcrumb">
+                <div class="breadcrumb-main">
+                    <h4 class="text-capitalize breadcrumb-title">Wallet</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-3 col-md-12 mb-30">
+                    <div class="ap-po-details ap-po-details--ticket radius-xl d-flex justify-content-between">
+                        <div class="overview-content w-100">
+                            <div class=" ap-po-details-content d-flex flex-wrap justify-content-between">
+                                <div class="ap-po-details__titlebar">
+                                    <h1>0 $</h1>
+                                    <p>Dollar Wallet</p>
+                                </div>
+                                <div class="ap-po-details__icon-area">
+                                    <div class="svg-icon order-bg-opacity-primary color-primary">
+                                        <i class="uil uil-usd-circle"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-12 mb-30">
+                    <div class="ap-po-details ap-po-details--ticket radius-xl d-flex justify-content-between">
+                        <div class="overview-content w-100">
+                            <div class=" ap-po-details-content d-flex flex-wrap justify-content-between">
+                                <div class="ap-po-details__titlebar">
+                                    <h1>0 Rial</h1>
+                                    <p>Rial Wallet</p>
+                                </div>
+                                <div class="ap-po-details__icon-area">
+                                    <div class="svg-icon order-bg-opacity-primary">
+                                        <img class="svg" src="~/img/svg/rial-icon.svg" alt="img">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center col-md-12 col-lg-6">
+                <div class="container-fluid" id="my-custom-container-fluid">
+                    <div class="col-lg-12 col-md-12 justify-content-center cartPage global-shadow pe-sm-30 ps-sm-30 p-15 py-sm-30 radius-xl mb-30">
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <div class="card order-summery p-sm-25 p-15 order-summery--width mt-lg-0 mt-20">
+                                    <div class="card-header border-bottom-0 p-0 pb-25">
+                                        <h5 class="fw-500">Recharge wallet</h5>
+                                    </div>
+                                    <form method="post" asp-page-handler="Buy">
+                                        <div class="card-body px-sm-25 px-20">
+                                            <label for="exampleInputEmail1" id="wallet-label">Wallet & Payment Type</label>
+                                            <div class="radio-horizontal-list d-flex">
+                                                <div class="radio-theme-default custom-radio ">
+                                                    <input checked class="radio" type="radio" value="Nowpayments" asp-for="ChargeVM.Gateway" id="radio-hl1">
+                                                    <label for="radio-hl1">
+                                                        <span class="radio-text">
+                                                            <img src="~/img/bitcoin-min.png" alt="btc" /> Bitcoin, <img src="~/img/usdt-min.png" alt="btc" /> USDT, and etc
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div class="radio-horizontal-list d-flex">
+
+                                                <div class="radio-theme-default custom-radio ">
+                                                    <input class="radio" type="radio" value="Zarinpal" asp-for="ChargeVM.Gateway" id="radio-hl2">
+                                                    <label for="radio-hl2">
+                                                        <span class="radio-text"><img src="~/img/zarinpal.png" alt="Zarinpal" /> Iran Payment Cards (ريال)</span>
+                                                    </label>
+                                                </div>
+
+                                            </div>
+                                            <div class="promo-code">
+                                                <label for="exampleInputEmail1">Charge Amount</label>
+                                                <div class="d-flex align-items-center">
+                                                    <input asp-for="ChargeVM.Amount" type="number" min="0" max="99999999" maxlength="8" class="form-control" autofocus />
+                                                    <span id="currency-symbol" class="ms-2">$</span>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="checkout btn-secondary content-center w-100 btn-lg mt-20">
+                                                proceed to
+                                                checkout<i class="las la-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div><!-- End: .order-summery-->
+                            </div>
+
+                        </div>
+                    </div><!-- End: .global-shadow -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

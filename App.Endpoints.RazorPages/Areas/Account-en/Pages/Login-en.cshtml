@@ -1,0 +1,131 @@
+﻿@page "/en/login"
+@using App.Endpoints.RazorPages.UI.ViewModels;
+@model App.Endpoints.RazorPages.UI.Areas.Account_en.Pages.Login_enModel
+@{
+    var hasErrors = ViewData.ModelState.ErrorCount > 0;
+}
+
+<div class="col-xxl-3 col-xl-4 col-md-6 col-sm-8">
+    <div class="edit-profile">
+        <div class="edit-profile__logos">
+            <a class="site-logo" href="/en/login">
+                <img class="light" src="~/img/logo/logo2-min.png" alt="">
+            </a>
+        </div>
+        <div id="login-card" class="card border-0">
+            <div class="card-header">
+                <div class="edit-profile__title">
+                    <h6>Sign In</h6>
+                </div>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="All" class="text-danger" style="color: #ff0000d1 !important;"></div>
+                <form method="post" asp-page-handler="Login" role="form" id="myForm" onsubmit="return onClick(event)">
+                    <div class="edit-profile__body">
+                        <div class="form-group mb-25">
+                            <label for="username">Username or Email Address</label>
+                            <input type="text" class="form-control" id="UserName" asp-for="LoginVM.Email" placeholder="Email or Username">
+                            <span asp-validation-for="LoginVM.Email" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                        </div>
+                        <div class="form-group mb-15">
+                            <label for="password-field">Password</label>
+                            <div class="position-relative">
+                                <input id="password-field" id="Password" type="password" asp-for="LoginVM.Password" class="form-control"
+                                       placeholder="Password">
+                                <div class="uil uil-eye-slash text-lighten fs-15 field-icon toggle-password2">
+                                </div>
+                                <span asp-validation-for="LoginVM.Password" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                            </div>
+                            <ul id="password-requirements" class="">
+                                <li id="caps-checker">● CapsLock is on</li>
+                            </ul>
+                        </div>
+                        <div class="admin-condition">
+                            <div class="checkbox-theme-default custom-checkbox">
+                                <input class="checkbox" type="checkbox" asp-for="LoginVM.IsPersistent" id="admin-1" value="true">
+                                <label for="admin-1">
+                                    <span class="checkbox-text">Remember Me</span>
+                                </label>
+                            </div>
+                            <a href="forget-password.html">
+                                Forgot Your Password?
+                            </a>
+                        </div>
+                        <input id="GoogleCaptchaToken" type="hidden" asp-for="LoginVM.GoogleCaptchaToken" value="" />
+                        <div class="admin__button-group button-group d-flex pt-1 justify-content-md-start justify-content-center">
+                            <button id="formSubmit" class="btn btn-primary btn-default w-100 btn-squared text-capitalize lh-normal px-50 signIn-createBtn ">
+                                Login
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div><!-- End: .card-body -->
+            <div class="admin-topbar">
+                <p class="mb-0">
+                    Need an Account?
+                    <a href="~/en/register" class="color-primary">
+                        Register
+                    </a>
+                </p>
+            </div><!-- End: .admin-topbar  -->
+        </div><!-- End: .card -->
+    </div><!-- End: .edit-profile -->
+</div>
+
+@{
+    var login = ViewData["LoginVM"] as LoginEnVM;
+    if (login != null)
+    {
+        <script>
+            document.getElementById("Email").value = "@login.Email";
+            document.getElementById("Password").value = "@login.Password";
+            document.getElementById("IsPersistent").value = "@login.IsPersistent";
+        </script>
+    }
+}
+
+@section logScripts
+    {
+    <script>
+        async function onClick(e) {
+            e.preventDefault();
+            await grecaptcha.ready(async function () {
+                const token = await grecaptcha.execute('6Ld7xiwpAAAAALM9tRXauXWGXJ3gl9-l1ZrGFqzE', { action: 'submit' });
+                document.getElementById('GoogleCaptchaToken').value = token;
+                document.getElementById('myForm').submit();
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            function showPasswordRequirements() {
+                document.getElementById("password-requirements").style.display = "block";
+            }
+
+            function hidePasswordRequirements() {
+                document.getElementById("password-requirements").style.display = "none";
+            }
+
+            hidePasswordRequirements();
+
+            var passwordField = document.getElementById("password-field");
+            passwordField.addEventListener("focus", showPasswordRequirements);
+            passwordField.addEventListener("blur", hidePasswordRequirements);
+        });
+
+        document.getElementById('password-field').addEventListener('keyup', function (event) {
+            var capsLock = event.getModifierState && event.getModifierState('CapsLock');
+            var capsChecker = document.getElementById('caps-checker');
+
+            if (capsChecker) {
+                capsChecker.style.display = capsLock ? 'block' : 'none';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var capsChecker = document.getElementById('caps-checker');
+            if (capsChecker) {
+                capsChecker.style.display = 'none';
+            }
+        });
+    </script>
+}

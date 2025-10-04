@@ -1,0 +1,174 @@
+﻿@page "/fa/register"
+@using App.Endpoints.RazorPages.UI.ViewModels;
+@model App.Endpoints.RazorPages.UI.Areas.Account_fa.Pages.SignUp_faModel
+@{
+}
+
+
+<div class="col-xxl-3 col-xl-4 col-md-6 col-sm-8">
+    <div class="edit-profile">
+        <div class="edit-profile__logos">
+            <a class="site-logo" href="/fa/register">
+                <img class="light" src="~/img/logo/logo2-min.png" alt="">
+            </a>
+        </div>
+        <div class="card border-0">
+            <div class="card-header">
+                <div class="edit-profile__title">
+                    <h6>ثبت نام کنید</h6>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="edit-profile__body" role="tabpanel">
+                    <div asp-validation-summary="All" class="text-danger" style="color: #ff0000d1 !important;"> </div>
+                    <form method="post" asp-page-handler="Register" role="form" id="myForm" onsubmit="return onClick(event)">
+                        <div class="edit-profile__body">
+                            <div class="form-group mb-20">
+                                <label for="UserName">نام کاربری</label>
+                                <input value="" type="text" class="form-control" asp-for="SignUpVM.UserName" id="UserName" placeholder="نام کاربری">
+                                <span asp-validation-for="SignUpVM.UserName" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                            </div>
+                            <div class="form-group mb-20">
+                                <label for="Email">ایمیل</label>
+                                <input type="text" class="form-control" asp-for="SignUpVM.Email" id="Email" placeholder="name@example.com">
+                                <span asp-validation-for="SignUpVM.Email" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                            </div>
+                            <div class="form-group mb-15">
+                                <label for="password-field">کلمه عبور</label>
+                                <div class="position-relative">
+                                    <input id="password-field" type="password" class="form-control" asp-for="SignUpVM.Password" placeholder="کلمه عبور">
+                                    <div class="uil uil-eye-slash text-lighten fs-15 field-icon toggle-password2"></div>
+                                </div>
+                                <span asp-validation-for="SignUpVM.Password" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                            </div>
+                            <ul id="password-requirements" class="">
+                                <li id="caps-checker">روشن است CapsLock ●</li>
+                                <li id="length-requirement">کلمه‌عبور باید شامل حداقل 6 و حداکثر 32 کارکتر باشد ●</li>
+                                <li id="character-requirement">کلمه‌عبور باید حداقل شامل 1 حرف و عدد باشد ●</li>
+                            </ul>
+                            <div class="form-group mb-20">
+                                <label for="showname">(نام نمایشی  (اختیاری</label>
+                                <input type="text" class="form-control" id="showname" asp-for="SignUpVM.ShowName" placeholder="Nickname">
+                                <span asp-validation-for="SignUpVM.ShowName" class="text-danger" style="color: #ff0000d1 !important;"></span>
+                            </div>
+                            <div class="admin-condition">
+                                <div class="checkbox-theme-default custom-checkbox">
+                                    <input class="checkbox" type="checkbox" asp-for="SignUpVM.ConfirmRules" id="admin-1" value="true">
+                                    <label for="admin-1">
+                                        <span class="checkbox-text">
+                                            شما با ثبت نام کردن   <a href="#" class="color-primary"> شرایط استفاده از خدمات </a>ما را پذیرفته اید
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <span asp-validation-for="SignUpVM.ConfirmRules" style="display : block; margin-top : -20px; margin-bottom : 20px; color: #ff0000d1 !important;" class="text-danger"></span>
+                            <input id="GoogleCaptchaToken" type="hidden" asp-for="SignUpVM.GoogleCaptchaToken" value="" />
+                            <div class="admin__button-group button-group d-flex pt-1 justify-content-md-start justify-content-center">
+                                <button type="submit" id="formSubmit" class="btn btn-primary btn-default w-100 btn-squared text-capitalize lh-normal px-50 signIn-createBtn ">
+                                    ساخت اکانت
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div><!-- End: .card-body -->
+
+            <div class="admin-topbar">
+                <p class="mb-0">
+                    از قبل حساب دارید؟
+                    <a href="/fa/login" class="color-primary">
+                        وارد 
+                    </a>
+                    شوید
+                </p>
+            </div><!-- End: .admin-topbar  -->
+        </div><!-- End: .card -->
+    </div><!-- End: .edit-profile -->
+</div>
+
+
+@{
+    var signUpVM = ViewData["SignUpVM"] as SignUpEnVM;
+    if (signUpVM != null)
+    {
+        <script>
+            document.getElementById("UserName").value = "@signUpVM.UserName";
+            document.getElementById("Email").value = "@signUpVM.Email";
+            document.getElementById("showname").value = "@signUpVM.ShowName";
+        </script>
+    }
+}
+
+
+@section regScripts {
+    <script>
+        async function onClick(e) {
+            e.preventDefault();
+            await grecaptcha.ready(async function () {
+                const token = await grecaptcha.execute('6Ld7xiwpAAAAALM9tRXauXWGXJ3gl9-l1ZrGFqzE', { action: 'submit' });
+                document.getElementById('GoogleCaptchaToken').value = token;
+                document.getElementById('myForm').submit();
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var isPasswordValid = false;
+
+            function updatePasswordRequirements() {
+                var password = document.getElementById("password-field").value;
+
+                var lengthRequirement = password.length >= 6 && password.length <= 32;
+                document.getElementById("length-requirement").style.color = lengthRequirement ? "green" : "#ff0000d1";
+
+                var characterRequirement = /[a-zA-Z]/.test(password) && /\d/.test(password);
+                document.getElementById("character-requirement").style.color = characterRequirement ? "green" : "#ff0000d1";
+
+                isPasswordValid = lengthRequirement && characterRequirement;
+            }
+
+            function showPasswordRequirements() {
+                document.getElementById("password-requirements").style.display = "block";
+            }
+
+            function hidePasswordRequirements() {
+                document.getElementById("password-requirements").style.display = "none";
+            }
+
+            hidePasswordRequirements();
+
+            var passwordField = document.getElementById("password-field");
+            passwordField.addEventListener("input", function () {
+                updatePasswordRequirements();
+                if (!isPasswordValid) {
+                    document.getElementById("password-requirements").style.display = "block";
+                }
+            });
+
+            passwordField.addEventListener("focus", showPasswordRequirements);
+            passwordField.addEventListener("blur", function () {
+                hidePasswordRequirements();
+                if (!isPasswordValid) {
+                    document.getElementById("password-requirements").style.display = "block";
+                }
+            });
+        });
+
+
+        document.getElementById('password-field').addEventListener('keyup', function (event) {
+            var capsLock = event.getModifierState && event.getModifierState('CapsLock');
+            var capsChecker = document.getElementById('caps-checker');
+
+            if (capsChecker) {
+                capsChecker.style.display = capsLock ? 'block' : 'none';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var capsChecker = document.getElementById('caps-checker');
+            if (capsChecker) {
+                capsChecker.style.display = 'none';
+            }
+        });
+    </script>
+
+}

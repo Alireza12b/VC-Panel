@@ -1,0 +1,172 @@
+﻿@page "/en/panel/admin/edit-user/{id:Guid}"
+@model App.Endpoints.RazorPages.UI.Areas.Panel_en.Pages.EditUserModel
+@{
+    ViewData["ActiveUserManage"] = "active";
+    ViewData["ActiveUsers"] = "active";
+}
+
+<div class="contents">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex align-items-center user-member__title mb-30 mt-30">
+                    <h4 class="text-capitalize">User Information</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="user-info-tab w-100 bg-white global-shadow radius-xl mb-50">
+                    <div class="ap-tab-wrapper border-bottom ">
+                        <ul class="nav px-30 ap-tab-main text-capitalize" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" href="#v-pills-home" role="tab" aria-selected="true">
+                                    <img src="~/img/svg/user.svg" alt="user" class="svg">User Information
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="v-pills-tabContent">
+                        <div class="tab-pane fade  show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                            <div class="row justify-content-center">
+                                <div class="col-xxl-4 col-10">
+                                    <div class="mt-sm-40 mb-sm-50 mt-20 mb-20">
+                                        <div class="user-tab-info-title mb-sm-40 mb-20 text-capitalize">
+                                            <h5 class="fw-500">User Data</h5>
+                                        </div>
+
+                                        <div class="align-center justify-content-center">
+                                            @if (TempData["SuccessMessage"] != null)
+                                            {
+                                                <div class="alert alert-success">
+                                                    @TempData["SuccessMessage"]
+                                                </div>
+                                            }
+                                            else if (ModelState.ErrorCount > 0)
+                                            {
+                                                <div asp-validation-summary="All" class="alert alert-danger" style="color: #ff0000d1 !important;"></div>
+                                            }
+                                        </div>
+
+                                        <form method="post" asp-page-handler="Edit" enctype="multipart/form-data" role="form" id="myForm" onsubmit="return onClick(event)">
+                                            <div class="account-profile d-flex align-items-center mb-4">
+                                                <div class="ap-img pro_img_wrapper">
+                                                    <input id="file-upload" type="file" asp-for="EditUserVM.ImgFile" class="d-none" accept=".png, .jpg, .jpeg" onchange="displaySelectedImage(this)">
+                                                    <!-- Profile picture image -->
+                                                    <label for="file-upload">
+                                                        <img id="selected-image" class="ap-img__main rounded-circle wh-120 bg-lighter d-flex" src="~/img/ProfilePics/@Model.EditUserVM.ImageFileName">
+                                                        <span class="cross" id="remove_pro_pic">
+                                                            <img src="~/img/svg/camera.svg" alt="camera" class="svg">
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                                <div class="account-profile__title">
+                                                    <h6 class="fs-15 ms-20 fw-500 text-capitalize">Profile Photo</h6>
+                                                </div>
+                                            </div>
+                                            <div class="edit-profile__body">
+
+                                                <div class="form-group mb-25">
+                                                    <label for="name1">Nickname</label>
+                                                    <input type="text" class="form-control" id="name1" asp-for="EditUserVM.ShowName">
+                                                </div>
+                                                <div class="form-group mb-25">
+                                                    <label for="phoneNumber5">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="phoneNumber5" asp-for="EditUserVM.PhoneNumber">
+                                                    @Html.ValidationMessageFor(m => m.EditUserVM.PhoneNumber,"",new {style="color:#ff0000d1" })
+                                                    <ul id="phone-requirements" class="">
+                                                        <li id="phone-checker">● Phone Number should be 11 digits and in correct format</li>
+                                                    </ul>
+                                                </div>
+
+                                                <div class="form-group mb-25">
+                                                    <label for="name3">Username</label>
+                                                    <input type="text" class="form-control" id="name3" asp-for="EditUserVM.UserName">
+                                                    @Html.ValidationMessageFor(m => m.EditUserVM.UserName,"",new {style="color:#ff0000d1" })
+                                                </div>
+                                                <div class="form-group mb-25">
+                                                    <label for="name2">Email</label>
+                                                    <input type="text" class="form-control" id="name2" asp-for="EditUserVM.Email">
+                                                    @Html.ValidationMessageFor(m => m.EditUserVM.Email,"",new {style="color:#ff0000d1" })
+                                                </div>
+                                                <div class="button-group d-flex pt-sm-25 justify-content-md-end justify-content-start ">
+                                                    <input type="hidden" asp-for="EditUserVM.Id" value="@Model.EditUserVM.Id"/>
+                                                    <button id="formSubmit" class="btn btn-primary btn-default btn-squared text-capitalize radius-md shadow2 btn-sm">Save</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section adminEditScripts
+    {
+    <script src="https://www.google.com/recaptcha/api.js?render=6Ld7xiwpAAAAALM9tRXauXWGXJ3gl9-l1ZrGFqzE"></script>
+    <script>
+
+        function displaySelectedImage(input) {
+            var selectedImage = document.getElementById('selected-image');
+            var file = input.files[0];
+
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    selectedImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var isPhoneValid = false;
+
+            function updatePhoneRequirements() {
+                var phoneNumber = document.getElementById("phoneNumber5").value;
+                isPhoneValid = /^09(1[0-9]|3[1-9]|2[1-9])-?[0-9]{3}-?[0-9]{4}$/.test(phoneNumber);
+                document.getElementById("phone-checker").style.color = isPhoneValid ? "green" : "#ff0000d1";
+            }
+
+            function showPhoneRequirements() {
+                document.getElementById("phone-requirements").style.display = "block";
+            }
+
+            function hidePhoneRequirements() {
+                document.getElementById("phone-requirements").style.display = "none";
+            }
+
+            hidePhoneRequirements();
+
+            var phoneField = document.getElementById("phoneNumber5");
+            phoneField.addEventListener("input", function () {
+                updatePhoneRequirements();
+                if (!isPhoneValid) {
+                    document.getElementById("phone-requirements").style.display = "block";
+                }
+            });
+
+            phoneField.addEventListener("focus", showPhoneRequirements);
+            phoneField.addEventListener("blur", function () {
+                hidePhoneRequirements();
+                if (!isPhoneValid) {
+                    document.getElementById("phone-requirements").style.display = "block";
+                }
+            });
+
+            var formSubmitButton = document.getElementById("formSubmit");
+            formSubmitButton.onclick = function () {
+                updatePhoneRequirements();
+                return true;
+            };
+        });
+    </script>
+}
